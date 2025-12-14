@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "g00-visualization",
+      "description": "Visualization of G00 rapid tool movement, showing a non-cutting path.",
+      "imageUrl": "https://images.unsplash.com/photo-1726200334187-e33e43d01390?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjbmMlMjB0b29scGF0aHxlbnwwfHx8fDE3NjU3MjU3MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cnc toolpath"
+    },
+    {
+      "id": "g01-visualization",
+      "description": "Visualization of G01 linear interpolation, showing a straight cutting path.",
+      "imageUrl": "https://images.unsplash.com/photo-1621237644919-a21d46e1cabf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxsaW5lYXIlMjBwYXRofGVufDB8fHx8MTc2NTcyNTcwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "linear path"
+    },
+    {
+      "id": "g02-visualization",
+      "description": "Visualization of G02 clockwise circular interpolation.",
+      "imageUrl": "https://images.unsplash.com/photo-1653110685395-69bf7f9fc1ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2lyY3VsYXIlMjB0b29scGF0aHxlbnwwfHx8fDE3NjU3MjU3MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "circular toolpath"
+    },
+    {
+      "id": "m03-visualization",
+      "description": "Diagram showing clockwise spindle rotation for M03.",
+      "imageUrl": "https://images.unsplash.com/photo-1666085589931-6624bceab434?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzcGluZGxlJTIwcm90YXRpb258ZW58MHx8fHwxNzY1NzI1NzA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spindle rotation"
+    },
+    {
+      "id": "m08-visualization",
+      "description": "Diagram showing coolant being applied to a workpiece.",
+      "imageUrl": "https://picsum.photos/seed/m08viz/800/450",
+      "imageHint": "cnc coolant"
+    }
+  ]
 }
