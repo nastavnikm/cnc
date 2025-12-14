@@ -29,6 +29,48 @@
       "description": "Diagram showing coolant being applied to a workpiece.",
       "imageUrl": "https://picsum.photos/seed/m08viz/800/450",
       "imageHint": "cnc coolant"
+    },
+    {
+      "id": "g90-g91-visualization",
+      "description": "Illustration showing the difference between absolute and incremental coordinates.",
+      "imageUrl": "https://images.unsplash.com/photo-1621366012450-851947e71979?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb29yZGluYXRlJTIwc3lzdGVtfGVufDB8fHx8MTc2NTcyNjAyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coordinate system"
+    },
+    {
+      "id": "g96-g97-visualization",
+      "description": "Diagram showing how spindle speed changes with diameter in G96 mode.",
+      "imageUrl": "https://images.unsplash.com/photo-1760012832021-19e3decbc07a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjdXR0aW5nJTIwc3BlZWR8ZW58MHx8fHwxNzY1NzI2MDI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cutting speed"
+    },
+    {
+      "id": "g71-visualization",
+      "description": "Visualization of a roughing cycle G71 removing material in layers.",
+      "imageUrl": "https://picsum.photos/seed/g71viz/800/450",
+      "imageHint": "cnc roughing"
+    },
+    {
+      "id": "g70-visualization",
+      "description": "Visualization of a finishing cycle G70 following a contour.",
+      "imageUrl": "https://images.unsplash.com/photo-1728722973719-893a727618c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbmMlMjBmaW5pc2hpbmd8ZW58MHx8fHwxNzY1NzI2MDI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cnc finishing"
+    },
+    {
+      "id": "g76-visualization",
+      "description": "Close-up of a threading operation on a lathe.",
+      "imageUrl": "https://picsum.photos/seed/g76viz/800/450",
+      "imageHint": "cnc threading"
+    },
+    {
+      "id": "m05-visualization",
+      "description": "Image of a stopped CNC lathe spindle.",
+      "imageUrl": "https://picsum.photos/seed/m05viz/800/450",
+      "imageHint": "stopped spindle"
+    },
+    {
+      "id": "m30-visualization",
+      "description": "CNC machine control panel with program end displayed.",
+      "imageUrl": "https://images.unsplash.com/photo-1526414026496-4a3e37de63e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbmMlMjBwYW5lbHxlbnwwfHx8fDE3NjU3MjYwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cnc panel"
     }
   ]
 }

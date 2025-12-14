@@ -154,10 +154,150 @@ export const lessons: Lesson[] = [
     ],
     visualization: getImage('g02-visualization'),
   },
+  {
+    id: 'g90-g91',
+    title: 'G90/G91 - Apsolutno i Inkrementalno',
+    category: 'G-kôd',
+    description: 'Razumevanje razlike između apsolutnog (G90) i inkrementalnog (G91) sistema koordinata.',
+    theory: 'G90 (Apsolutno programiranje) znači da su sve koordinate date u odnosu na nultu tačku radnog komada (WCS). G91 (Inkrementalno programiranje) znači da je svaka koordinata data kao rastojanje od prethodne tačke. G90 je najčešće podrazumevani mod.',
+    syntax: [
+      { name: 'G90', description: 'Postavlja apsolutni koordinatni sistem.' },
+      { name: 'G91', description: 'Postavlja inkrementalni (relativni) koordinatni sistem.' }
+    ],
+    examples: [
+      {
+        title: 'Apsolutno kretanje',
+        code: 'G90\nN10 G00 X10 Z20\nN20 G00 X30 Z40',
+        explanation: 'Prvo se alat pomera na (10,20), a zatim na (30,40) u odnosu na nultu tačku.'
+      },
+      {
+        title: 'Inkrementalno kretanje',
+        code: 'G90 G00 X10 Z20\nG91\nN30 G00 X20 Z20',
+        explanation: 'Alat se prvo pomera na apsolutnu poziciju (10,20). Zatim se, iz te tačke, pomera za 20mm po X i 20mm po Z, završavajući na apsolutnoj poziciji (30,40).'
+      }
+    ],
+    quiz: [
+      {
+        question: 'Ako je alat na X50 i izvrši se naredba G91 G01 X-10, koja će biti nova X pozicija?',
+        options: ['X-10', 'X40', 'X60', 'X50'],
+        correctAnswer: 'X40',
+        explanation: 'G91 koristi inkrementalno kretanje, pa se alat pomera za -10mm od trenutne pozicije (50 - 10 = 40).'
+      }
+    ],
+    visualization: getImage('g90-g91-visualization')
+  },
+  {
+    id: 'g96-g97',
+    title: 'G96/G97 - Kontrola brzine rezanja',
+    category: 'G-kôd',
+    description: 'Upravljanje brzinom vretena pomoću konstantne brzine rezanja (G96) i konstantnog broja obrtaja (G97).',
+    theory: 'G97 održava konstantan broj obrtaja vretena (RPM) bez obzira na prečnik obrade. G96 (Konstantna brzina rezanja) automatski prilagođava broj obrtaja vretena kako se menja prečnik obrade, kako bi brzina rezanja (u m/min) ostala ista. Ovo je ključno za postizanje ujednačenog kvaliteta obrađene površine.',
+    syntax: [
+      { name: 'G96 S...', description: 'Aktivira konstantnu brzinu rezanja (npr. S150 m/min).' },
+      { name: 'G97 S...', description: 'Aktivira konstantan broj obrtaja (npr. S1500 o/min).' },
+      { name: 'G95', description: 'Pomak se zadaje u mm/obrtaju (neophodno za G96).' }
+    ],
+    examples: [
+      {
+        title: 'Čeono struganje sa G96',
+        code: 'G95 G96 S200 M03\nG01 X0 F0.15',
+        explanation: 'Mašina održava brzinu rezanja od 200 m/min. Kako se alat približava centru (X0), broj obrtaja se povećava da bi se održala zadata brzina rezanja.'
+      }
+    ],
+    quiz: [
+      {
+        question: 'Koja naredba se koristi da bi se postigao ujednačen kvalitet obrade na različitim prečnicima?',
+        options: ['G97', 'G90', 'G96', 'G01'],
+        correctAnswer: 'G96',
+        explanation: 'G96 održava konstantnu brzinu rezanja, što rezultira boljim i ujednačenijim kvalitetom površine.'
+      }
+    ],
+    visualization: getImage('g96-g97-visualization')
+  },
+  {
+    id: 'g71',
+    title: 'G71 - Ciklus grubog struganja',
+    category: 'G-kôd',
+    description: 'Automatizacija procesa grubog skidanja materijala duž konture definisane podprogramom.',
+    theory: 'G71 je moćan ciklus koji automatski generiše više prolaza za uklanjanje velike količine materijala. Programer definiše samo krajnju konturu komada, a ciklus sam izračunava i izvršava sve potrebne rezove.',
+    syntax: [
+      { name: 'G71 U... R...', description: 'Prvi blok: U - dubina reza po prolazu, R - odstupanje alata nakon prolaza.' },
+      { name: 'G71 P... Q... U... W... F...', description: 'Drugi blok: P - broj prvog bloka konture, Q - broj poslednjeg bloka konture, U - dodatak za finu obradu po X, W - dodatak za finu obradu po Z, F - pomak.' }
+    ],
+    examples: [
+      {
+        title: 'Primer ciklusa G71',
+        code: 'N100 G71 U2 R1\nN110 G71 P120 Q150 U0.5 W0.1 F0.25\nN120 G00 X20\nN130 G01 Z-40\nN140 X50 Z-60\nN150 Z-80',
+        explanation: 'Ciklus skida materijal u slojevima od 2mm (U2), prateći konturu definisanu od bloka N120 do N150, ostavljajući 0.5mm po X i 0.1mm po Z za finu obradu.'
+      }
+    ],
+    quiz: [
+      {
+        question: 'Šta definiše parametar "P" u drugom bloku G71 ciklusa?',
+        options: ['Dubinu reza', 'Pomak', 'Početni blok konture', 'Krajnji blok konture'],
+        correctAnswer: 'Početni blok konture',
+        explanation: 'P definiše broj (sekvencu) linije koda gde počinje opis konture koju ciklus treba da prati.'
+      }
+    ],
+    visualization: getImage('g71-visualization')
+  },
+  {
+    id: 'g70',
+    title: 'G70 - Ciklus fine obrade',
+    category: 'G-kôd',
+    description: 'Upotreba ciklusa G70 za završnu obradu konture koja je prethodno obrađena ciklusom G71.',
+    theory: 'Nakon što G71 ukloni većinu materijala, koristi se G70 da izvrši jedan završni prolaz. G70 prati istu konturu definisanu za G71 (koristeći iste P i Q brojeve) kako bi uklonio ostatak materijala (dodatke U i W) i postigao finalne dimenzije i kvalitet površine.',
+    syntax: [
+      { name: 'G70 P... Q...', description: 'P - broj prvog bloka konture, Q - broj poslednjeg bloka konture.' }
+    ],
+    examples: [
+      {
+        title: 'Završna obrada nakon G71',
+        code: '... (prethodni G71 ciklus)\nN160 G70 P120 Q150 F0.1',
+        explanation: 'Alat za finu obradu prolazi jednom putanjom definisanom od N120 do N150, koristeći manji pomak (F0.1) za bolji kvalitet površine.'
+      }
+    ],
+    quiz: [
+      {
+        question: 'G70 ciklus se najčešće koristi nakon kog ciklusa?',
+        options: ['G01', 'G76', 'G71', 'G00'],
+        correctAnswer: 'G71',
+        explanation: 'G70 je dizajniran da radi u paru sa G71, gde G71 radi grubu obradu, a G70 radi finu (završnu) obradu iste konture.'
+      }
+    ],
+    visualization: getImage('g70-visualization')
+  },
+  {
+    id: 'g76',
+    title: 'G76 - Ciklus izrade navoja',
+    category: 'G-kôd',
+    description: 'Automatizovani ciklus za preciznu izradu navoja u više prolaza.',
+    theory: 'G76 pojednostavljuje proces rezanja navoja, koji zahteva više prolaza sa postepenim povećanjem dubine. Ciklus automatski kontroliše broj prolaza, dubinu svakog reza i kretanje alata, sve na osnovu nekoliko ključnih parametara.',
+    syntax: [
+      { name: 'G76 P(m, f, a) Q... R...', description: 'Prvi blok: P(m-broj završnih prolaza, f-izlazak iz navoja, a-ugao navoja), Q-minimalna dubina reza, R-dodatak za fino sečenje.' },
+      { name: 'G76 X... Z... R... P... Q... F...', description: 'Drugi blok: X/Z-krajnje dimenzije, R-konus (ako postoji), P-visina navoja, Q-dubina prvog reza, F-korak navoja.' }
+    ],
+    examples: [
+      {
+        title: 'Primer izrade metričkog navoja',
+        code: 'N200 G76 P010060 Q100 R0.05\nN210 G76 X28.1 Z-50 P950 Q350 F1.5',
+        explanation: 'Ovaj dvoredni ciklus definiše izradu metričkog navoja prečnika 30mm (X28.1 je prečnik jezgra) sa korakom 1.5mm (F1.5).'
+      }
+    ],
+    quiz: [
+      {
+        question: 'Koji parametar u G76 ciklusu definiše korak navoja?',
+        options: ['P', 'Q', 'R', 'F'],
+        correctAnswer: 'F',
+        explanation: 'Parametar F (Feed) se u G76 ciklusu koristi za definisanje koraka (pitch) navoja.'
+      }
+    ],
+    visualization: getImage('g76-visualization')
+  },
   // M-Codes
   {
     id: 'm03',
-    title: 'M03 - Rotacija vretena',
+    title: 'M03 - Rotacija vretena (desno)',
     category: 'M-kôd',
     description: 'Naučite kako pokrenuti rotaciju glavnog vretena u smeru kazaljke na satu.',
     theory:
@@ -187,6 +327,37 @@ export const lessons: Lesson[] = [
       },
     ],
     visualization: getImage('m03-visualization'),
+  },
+  {
+    id: 'm05',
+    title: 'M05 - Zaustavljanje vretena',
+    category: 'M-kôd',
+    description: 'Saznajte kako i kada koristiti M05 za zaustavljanje rotacije glavnog vretena.',
+    theory: 'M05 je naredba koja odmah zaustavlja rotaciju glavnog vretena. Koristi se pre operacija kao što su merenje, promena alata (ako nije automatska), ili na kraju programa.',
+    syntax: [
+      { name: 'M05', description: 'Zaustavlja rotaciju glavnog vretena.' }
+    ],
+    examples: [
+      {
+        title: 'Zaustavljanje pre kraja programa',
+        code: 'N100 G00 X200 Z200\nN110 M05\nN120 M30',
+        explanation: 'Nakon završetka obrade, alat se udaljava na sigurnu poziciju, vreteno se zaustavlja sa M05, a zatim se program završava sa M30.'
+      }
+    ],
+    quiz: [
+      {
+        question: 'Koja je funkcija M05 naredbe?',
+        options: [
+          'Pokretanje vretena ulevo',
+          'Uključivanje hlađenja',
+          'Kraj programa',
+          'Zaustavljanje rotacije vretena'
+        ],
+        correctAnswer: 'Zaustavljanje rotacije vretena',
+        explanation: 'M05 se isključivo koristi za zaustavljanje obrtanja vretena.'
+      }
+    ],
+    visualization: getImage('m05-visualization')
   },
   {
     id: 'm08',
@@ -220,4 +391,35 @@ export const lessons: Lesson[] = [
     ],
     visualization: getImage('m08-visualization'),
   },
+  {
+    id: 'm30',
+    title: 'M30 - Kraj programa',
+    category: 'M-kôd',
+    description: 'Pravilno završavanje CNC programa i resetovanje za novi početak.',
+    theory: 'M30 je naredba koja označava kraj glavnog programa. Kada se izvrši, ona zaustavlja sve pokrete, zaustavlja vreteno (kao M05), isključuje hlađenje (kao M09) i premotava program na početak, spreman za ponovno izvršavanje na sledećem komadu.',
+    syntax: [
+      { name: 'M30', description: 'Završava program i resetuje ga.' }
+    ],
+    examples: [
+      {
+        title: 'Kraj programa',
+        code: '... (poslednje operacije obrade)\nN200 G00 X200 Z200\nN210 M30',
+        explanation: 'Nakon što se alat povuče na sigurnu poziciju, M30 završava program.'
+      }
+    ],
+    quiz: [
+      {
+        question: 'Šta M30 radi pored završetka programa?',
+        options: [
+          'Samo zaustavlja program',
+          'Premotava program na početak',
+          'Uključuje svetlo na mašini',
+          'Otvara vrata mašine'
+        ],
+        correctAnswer: 'Premotava program na početak',
+        explanation: 'Ključna funkcionalnost M30, pored završetka, je i premotavanje programa na početak, što ga čini idealnim za serijsku proizvodnju.'
+      }
+    ],
+    visualization: getImage('m30-visualization')
+  }
 ];
