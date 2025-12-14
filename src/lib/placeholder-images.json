@@ -71,6 +71,60 @@
       "description": "CNC machine control panel with program end displayed.",
       "imageUrl": "https://images.unsplash.com/photo-1526414026496-4a3e37de63e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbmMlMjBwYW5lbHxlbnwwfHx8fDE3NjU3MjYwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cnc panel"
+    },
+    {
+      "id": "g04-visualization",
+      "description": "An illustration of a clock or timer to represent a dwell or pause.",
+      "imageUrl": "https://picsum.photos/seed/g04viz/800/450",
+      "imageHint": "timer pause"
+    },
+    {
+      "id": "g28-visualization",
+      "description": "Diagram showing a tool moving to the machine's home or reference position.",
+      "imageUrl": "https://images.unsplash.com/photo-1737010513550-9a2040761980?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbmMlMjBob21lfGVufDB8fHx8MTc2NTcyNjIxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cnc home"
+    },
+    {
+      "id": "g41-g42-visualization",
+      "description": "Diagram illustrating tool nose radius compensation, showing the difference between the programmed path and the actual tool path.",
+      "imageUrl": "https://images.unsplash.com/photo-1660993434210-a0d5c33072f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0b29sJTIwY29tcGVuc2F0aW9ufGVufDB8fHx8MTc2NTcyNjIxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tool compensation"
+    },
+    {
+      "id": "g54-visualization",
+      "description": "Illustration showing the relationship between machine zero and work zero (G54).",
+      "imageUrl": "https://picsum.photos/seed/g54viz/800/450",
+      "imageHint": "coordinate offset"
+    },
+    {
+      "id": "g75-visualization",
+      "description": "A diagram showing a grooving or parting-off operation on a workpiece.",
+      "imageUrl": "https://picsum.photos/seed/g75viz/800/450",
+      "imageHint": "cnc grooving"
+    },
+    {
+      "id": "m00-visualization",
+      "description": "An icon or image of a pause button or a stop sign, representing a program stop.",
+      "imageUrl": "https://images.unsplash.com/photo-1624329288566-c1c59d92285e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwYXVzZSUyMGJ1dHRvbnxlbnwwfHx8fDE3NjU3MjYyMTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pause button"
+    },
+    {
+      "id": "m01-visualization",
+      "description": "An image of a toggle switch or button labeled 'Optional Stop'.",
+      "imageUrl": "https://images.unsplash.com/photo-1631329456948-f422b8e7686d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dG9nZ2xlJTIwc3dpdGNofGVufDB8fHx8MTc2NTcyNjIxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "toggle switch"
+    },
+    {
+      "id": "m04-visualization",
+      "description": "Diagram showing counter-clockwise spindle rotation for M04.",
+      "imageUrl": "https://images.unsplash.com/photo-1666085589931-6624bceab434?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzcGluZGxlJTIwcm90YXRpb258ZW58MHx8fHwxNzY1NzI1NzA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spindle rotation"
+    },
+    {
+      "id": "m09-visualization",
+      "description": "Diagram showing coolant being turned off.",
+      "imageUrl": "https://images.unsplash.com/photo-1760533536949-0af623dc7873?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29vbGFudCUyMG9mZnxlbnwwfHx8fDE3NjU3MjYyMTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coolant off"
     }
   ]
 }
